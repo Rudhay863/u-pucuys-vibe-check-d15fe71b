@@ -1,7 +1,10 @@
 """Vibe Check — make.fun entry.
 
 One file, one job: write a single line naming the vibe this codebase
-gives off, to /output/entry.txt (and ./entry.txt for local checks).
+gives off, to the output directory given by MAKEFUN_OUTPUT_DIR
+(default "/output"). The repo directory is never written to: in the
+grader sandbox the repo lives read-only, so any write beside main.py
+would fail the run.
 """
 
 import os
@@ -14,10 +17,9 @@ LINE = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt"), "w", encoding="utf-8") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
     print(f"{len(LINE)} chars: {LINE}")
 

@@ -1,0 +1,1 @@
+This codebase gives off the vibe of a memoir written by its only employee: main.py, who writes one line about himself into entry.txt every run and still asks for a raise.
